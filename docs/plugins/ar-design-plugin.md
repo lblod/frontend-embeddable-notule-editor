@@ -16,6 +16,7 @@ const editor = await renderEditor({
     arDesign: {
       proxyUrl: 'http://my-proxy-url.com',
       proxyHeaders: '[{"name":"org-write","variables":["974816591f269bb7d74aa1720922651529f3d3b2a787f5c60b73e5a0384950a4"]}]',
+      mowUrl: 'https://dev.roadsigns.lblod.info/sparql'
       // optional
       decisionContext?: {
         decisionUri: "http://my-endpoint.be/id/besluiten/1234",
@@ -39,6 +40,10 @@ The url of your proxy service that logins and interacts with the vks application
 #### `proxyHeaders`
 
 The headers to send to the proxy service, this will be included in the request, as a `mu-auth-allowed-groups` header
+
+#### `mowUrl`
+
+The MOW url to send the instruction queries to
 
 #### `decisionUri`
 

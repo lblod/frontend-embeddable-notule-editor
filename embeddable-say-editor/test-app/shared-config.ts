@@ -47,7 +47,8 @@ export const pluginDemoConfig: Omit<RenderEditorOptions, 'element'> &
     },
     arDesign: {
       proxyUrl: 'http://localhost:8435/query-json/ar-designs',
-      proxyHeader: '[{"name":"org-write","variables":["974816591f269bb7d74aa1720922651529f3d3b2a787f5c60b73e5a0384950a4"]}]'
+      proxyHeader: '[{"name":"org-write","variables":["974816591f269bb7d74aa1720922651529f3d3b2a787f5c60b73e5a0384950a4"]}]',
+      mowUrl: 'https://dev.roadsigns.lblod.info/sparql'
     },
     variable: {
       insert: {

@@ -5,6 +5,7 @@ import type { WidgetSignature } from '../widgets';
 import { _processDocumentHeadlesslyFromEditorSetup } from '../../utils/_private/headless-document-internals';
 import type { EditorSetup } from '../setup/setup-plugins';
 import type {  DesignInfo, Pagination } from '@lblod/say-ar-design-plugin/plugin/types';
+import { queryVariables } from '@lblod/say-roadsign-regulation-plugin/plugin/queries/variable';
 
 const name = 'arDesign';
 export interface ArDesignPluginOptions {
@@ -64,6 +65,14 @@ const arDesignQuery = async (proxyUrl: string, header: string, pagination: Pagin
       }
     })
     const measureDesignsData = await measureDesignsResponse.json() as JsonApiResponse;
+    if(!measureDesignsResponse.ok || !measureDesignsData?.data) {
+      console.error(`Failed to fetch measure designs for design ${design.id}`)
+      return {
+        id: design.id,
+        ...design.attributes,
+        measureDesigns: []
+      }
+    }
     return {
       id: design.id,
       ...design.attributes,
@@ -75,6 +84,15 @@ const arDesignQuery = async (proxyUrl: string, header: string, pagination: Pagin
       designs,
       inDocs: []
     } as unknown as DesignInfo
+  };
+
+   const instructionVariableQueryWithMow = (mowUrl: string, uri: string): Promise<Variable[]> => {
+    if (!uri) {
+      return Promise.resolve([]);
+    }
+    return queryVariables(mowUrl, {
+      templateUri: uri,
+    });
   };
 
 
@@ -131,10 +149,19 @@ export class arDesignWidget extends Component<WidgetSignature<'arDesign'>> {
     }
     return arDesignQuery.bind(undefined, config?.proxyUrl, config?.proxyHeader)
   }
+
+  get instructionVariableQueryWithMow() {
+    const config = this.args.setup.pluginSpecs.arDesign.config;
+    if(!config?.mowUrl) {
+      throw new Error('You have to configure mowUrl to use this component')
+    }
+    return instructionVariableQueryWithMow.bind(undefined, config?.mowUrl)
+  }
   <template>
     <SidebarWidget
       @controller={{@controller}}
       @designQuery={{this.designQuery}}
+      @instructionVariableQuery={{this.instructionVariableQueryWithMow}}
       @processDocumentHeadlessly={{processDocumentHelper @setup}}
       @decisionContext={{@setup.pluginSpecs.arDesign.config.decisionContext}}
       @regulatoryStatementMode={{@setup.pluginSpecs.arDesign.config.regulatoryStatementMode}}
