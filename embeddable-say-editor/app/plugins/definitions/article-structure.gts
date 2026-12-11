@@ -8,7 +8,9 @@ import type { StructurePluginOptions } from '@lblod/ember-rdfa-editor-lblod-plug
 import type {
   NodeViewConstructor,
   SayController,
+  ProsePlugin,
 } from '@lblod/ember-rdfa-editor';
+import { structureDndPlugin } from '@lblod/ember-rdfa-editor-lblod-plugins/plugins/structure-plugin/structure-dnd';
 import type { WidgetSignature } from '../widgets.ts';
 import type { PluginInitializer } from '../embedded-plugin.ts';
 
@@ -32,8 +34,10 @@ export const articleStructurePlugin = (({ plugins }) => {
     fullLengthArticles: true,
     onlyArticleSpecialName: false,
   };
+  const prosePlugins: ProsePlugin[] = [structureDndPlugin()];
   return {
     name,
+    prosePlugins,
     sidebarWidgets: { 'article-structure:insert': insert },
     config: structureConfig,
     nodes: {

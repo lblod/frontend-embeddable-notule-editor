@@ -11,7 +11,9 @@ import {
 import type {
   NodeViewConstructor,
   SayController,
+  ProsePlugin,
 } from '@lblod/ember-rdfa-editor';
+import { structureDndPlugin } from '@lblod/ember-rdfa-editor-lblod-plugins/plugins/structure-plugin/structure-dnd';
 
 const name = 'besluit';
 
@@ -43,9 +45,11 @@ export const besluitPlugin = (({ options, plugins }) => {
         `);
   }
   const config = mergeConfigs(defaultConfig, options?.besluit);
+  const prosePlugins: ProsePlugin[] = [structureDndPlugin()];
   return {
     name,
     config,
+    prosePlugins,
 
     nodes: {
       structure: structureWithConfig(config),
